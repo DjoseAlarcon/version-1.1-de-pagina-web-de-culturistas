@@ -1,0 +1,234 @@
+*{
+	margin:0;
+	padding:0;
+	box-sizing:border-box;
+}
+
+:root{
+	--Background_body: #0d0d0d;
+	--Background_header:#666666;
+	--Background_Main:#383838;
+	--background_section:#d3d3d3;
+	--Tex_color:#F8FAFC;
+	--font_family:'Bebas Neue', sans-serif,Monserrat,Anton,Kanit;
+	--Color_Botton:#0d0d0d;
+}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Kanit:wght@800;900&family=Monserrat:wght@400;700&display=swap');
+
+/* esto es un peseudo elemento que ayuda a estilizar la pagina, es el contenedor principal de la barra de desplazamiento*/
+*::-webkit-Scrollbar {
+	width:15px;
+}
+/*esto define el fondo. el contenedor donde se dezplazara la barra*/
+*::-webkit-scrollbar-track{
+	background:var(--Background_body);
+}
+/*esta es la pieza que se mueve cuando el usuario da click y se arrastra*/
+*::-webkit-scrollbar-thumb{
+	background: var(--Background_header);
+	border-radius:10px;
+	border: 3px solid var(--Background_body);
+}
+
+body{
+	background-color:var(--Background_body);
+}
+
+.section_title{
+	max-width:90%;
+	height:auto;
+	margin:0px auto;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	text-align:center;
+	border-radius:8px;
+	color:var(--Tex_color);
+	font-family: var(--font_family);
+	background-color:var(--Background_header);
+}
+
+.contenedor_principal{
+	display:grid;
+	grid-template-columns:repeat(3,1fr) ;
+	grid-template-rows:repeat(5,1fr);
+	justify-content:center;
+	max-width:90%;
+	height:auto;
+	padding:20px;
+	margin:auto;
+	background: var(--Background_Main);
+	border-radius:8px;
+}
+.cont_article
+{
+	grid-column:1 / span 3;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	gap:20px;
+	flex-wrap:wrap;
+}
+
+.cont_section {
+	grid-column:1 / span 3;
+	grid-row:2 / 6;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	flex-wrap:wrap;
+	gap:10px;
+	}
+	
+img{
+		transition: opacity 0.5s ease-in-out;
+}
+
+.img_contenida{
+	width:100%;
+		height:100%;
+		object-fit:cover;
+}
+
+.img_tarjeta_presentacion{
+	max-width:200px;
+	max-height:250px;
+	border-radius:20px;
+	overflow:hidden;
+	position:relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+	cursor:pointer;
+}
+.img_tarjeta_presentacion:hover {
+    transform: translateY(-10px); 
+    box-shadow: 0 15px 30px rgba(0,0,0,0.7);
+}
+
+.pompeado {
+	width:100%;
+		height:100%;
+		object-fit:cover;
+		object-position:top;
+		position:absolute;
+		top:0;
+		left:0;
+		transition: opacity 0.5s ease-in-out;
+		display:block;
+    opacity: 0;
+}
+.img_tarjeta_presentacion:hover .img_contenida {
+    opacity: 0;
+}
+
+.img_tarjeta_presentacion:hover .pompeado {
+    opacity: 1;
+}
+
+.contenedor-boton {
+    position: absolute;
+    bottom: 20px; 
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 10; 
+    opacity: 0; 
+    transition: opacity 0.3s ease;
+}
+
+
+.img_tarjeta_presentacion:hover .contenedor-boton {
+    opacity: 1;
+}
+
+
+.btn-reseña {
+    background-color: #d3d3d3; 
+    color: var(--Color_Botton);
+    padding: 8px 16px;
+    text-decoration: none;
+    font-family: 'Monserrat', sans-serif;
+    font-weight: bold;
+    font-size: 0.8rem;
+    border-radius: 5px;
+    text-transform: uppercase;
+    transition: background 0.3s ease;
+}
+
+.btn-detalles:hover {
+    background-color: #F8FAFC; 
+}
+
+
+.Descrip_culturista_1{
+	width:100%;
+	height:auto;
+	border-radius:10px;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	text-align:center;
+	flex-direction:column;
+	background-color:var(--background_section);
+	
+}
+
+li{
+	margin-bottom:10px;
+}
+.Descrip_culturista_2{
+	width:100%;
+	height:auto;
+	border-radius:10px;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	text-align:center;
+	flex-direction:row;
+	padding:5px;
+	gap:15px;
+	flex-wrap:wrap;
+	background-color:var(--background_section);
+}
+
+.imagen_reseña{
+	max-width:200px;
+	max-height:250px;
+	overflow:hidden;
+	border-radius:20px;
+}
+
+.Imagen_D{
+	width:100%;
+	height:100%;
+	object-fit:cover;
+}
+
+.bloque-texto{
+	max-width:70%;
+	height:auto;
+}
+
+footer{
+	max-width:90%;
+	height:auto;
+	margin:auto;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	background: var(--Background_Main);
+	border-radius:8px;
+}
+
+.container_foot{
+	width:100%;
+	height:100%;
+	display:flex;
+	align-content:center;
+	align-items:center;
+	flex-direction:column;
+	background-color:var(--background_section);
+}
